@@ -8,16 +8,17 @@ pipeline {
     stages {
         stage('Setup') {
             steps {
-                sh 'python3 -m venv ${PYTHON_ENV}'
-                // Install dependencies for backend
-                sh '. ${PYTHON_ENV}/bin/activate && pip install -r backend_main/requirements.txt && pip install pytest'
+                bat 'python -m venv %PYTHON_ENV%'
+                
+                // Install backend dependencies + pytest
+                bat '%PYTHON_ENV%\\Scripts\\activate && pip install -r backend_main\\requirements.txt && pip install pytest'
             }
         }
 
         stage('Test Backend') {
             steps {
                 // Run Unit Tests
-                sh '. ${PYTHON_ENV}/bin/activate && pytest backend_main/tests'
+                bat '%PYTHON_ENV%\\Scripts\\activate && pytest backend_main\\tests'
             }
         }
 
