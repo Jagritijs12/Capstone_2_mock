@@ -1,0 +1,5 @@
+pytest
+pytest-cov
+pytest-flask
+pytest-mock
+flask-testing
